@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spaingrouphq.com/sitemap.xml
