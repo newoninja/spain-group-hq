@@ -1,15 +1,16 @@
 {
   "name": "spain-group-hq",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "description": "spaingrouphq.com, the website of Spain Group Holdings, LLC",
   "scripts": {
     "gen": "node scripts/gen-pages.mjs",
     "dev": "npm run gen && vite --port 4791",
-    "build": "npm run gen && vite build",
+    "build": "npm run gen && tsc --noEmit && vite build",
     "preview": "vite preview --port 4791",
-    "deploy": "npm run build && firebase deploy --only hosting"
+    "deploy": "npm run build && firebase deploy --only hosting",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@fontsource/architects-daughter": "^5.3.0",
@@ -17,6 +18,7 @@
     "@fontsource/marcellus": "^5.3.0",
     "gsap": "^3.15.0",
     "roughjs": "^4.6.6",
+    "typescript": "^7.0.2",
     "vite": "^8.3.0"
   }
 }

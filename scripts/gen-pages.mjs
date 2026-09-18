@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rule, underline, frame, wires, circled, arrow, titleBlock, icons } from './rough-art.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -34,7 +35,7 @@ const head = ({ title, description, pathName }) => `<!doctype html>
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.classList.add('js')</script>
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/main.ts"></script>
 </head>`;
 
 const nav = (home) => `<header class="nav"><div class="nav-in"><a class="brand" href="/" aria-label="Spain Group Holdings, home">${lockup}</a>
@@ -58,7 +59,9 @@ const jsonLd = JSON.stringify({
   address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' },
 });
 
-const holding = (title, text) => `<li class="branch reveal"><h3>${title}</h3><p>${text}</p></li>`;
+const GOLD = '#B08D57';
+const holding = (seed, art, title, text) => `<li class="holding">${frame(seed, { w: 380, h: 330 })}${art}<h3>${title}</h3><p>${text}</p></li>`;
+const step = (seed, n, title, text) => `<li><span class="ring-wrap">${circled(seed)}<span class="numeral">${n}</span></span><h3>${title}</h3><p>${text}</p></li>`;
 
 const home = `${head({
   title: 'Spain Group Holdings, LLC',
@@ -70,63 +73,75 @@ const home = `${head({
 ${nav(true)}
 <main id="main">
   <section class="hero">
-    <div class="hero-head">
-      <p class="place">Private holding company</p>
-      <h1>Spain Group <span class="nowrap">Holdings, LLC</span></h1>
-      <p class="lede">Private holding and operating company focused on scalable software systems, AI infrastructure, and digital platforms.</p>
+    <div class="hero-stage">
+      <figure class="sketch">
+        <canvas role="img" aria-label="A pencil sketch, drawn line by line: a freight train on a long horizon line, running toward a city skyline"></canvas>
+        <img class="sketch-fallback" src="/img/charlotte-hero.jpg" width="1600" height="1100" alt="A city skyline at dusk, seen across a rail yard">
+        <button class="sketch-replay" type="button" hidden><span aria-hidden="true">&#8635;</span> Draw it again</button>
+      </figure>
+      <div class="hero-copy">
+        <p class="place hand">Private holding company</p>
+        <h1>Spain Group <span class="nowrap">Holdings, LLC</span></h1>
+        <p class="lede">Private holding and operating company focused on scalable software systems, AI infrastructure, and digital platforms.</p>
+        <div class="hero-actions"><a class="cta" href="mailto:${EMAIL}">Email the company</a><a class="text-link" href="#portfolio">What the company holds</a></div>
+      </div>
     </div>
-    <figure class="sketch">
-      <canvas role="img" aria-label="A pencil sketch of a city skyline above a rail yard, drawn line by line"></canvas>
-      <img class="sketch-fallback" src="/img/charlotte-hero.jpg" width="1600" height="1100" alt="A city skyline at dusk, seen across a rail yard">
-      <figcaption><button class="sketch-replay" type="button" hidden><span aria-hidden="true">&#8635;</span> Draw it again</button></figcaption>
-    </figure>
-    <div class="hero-actions"><a class="cta" href="mailto:${EMAIL}">Email the company</a><a class="text-link" href="#portfolio">What the company holds</a></div>
   </section>
 
-  <dl class="facts">
-    <div><dt>Legal entity</dt><dd>Limited liability company</dd></div>
-    <div><dt>Jurisdiction</dt><dd>North Carolina</dd></div>
-    <div><dt>Ownership</dt><dd>Privately held</dd></div>
-    <div><dt>Headquarters</dt><dd>Charlotte, NC</dd></div>
-  </dl>
-
-  <section class="rail about reveal" id="company">
-    <h2>The company</h2>
-    <p class="statement">Spain Group Holdings, LLC serves as the central parent entity managing proprietary software IP, venture holdings, and automated technology deployments. We incubate internal platforms and provide strategic technical direction across our portfolio of digital brands.</p>
+  <section class="facts-wrap draw">
+    ${rule(21)}
+    <dl class="facts">
+      <div><dt>Legal entity</dt><dd>Limited liability company</dd></div>
+      <div><dt>Jurisdiction</dt><dd>North Carolina</dd></div>
+      <div><dt>Ownership</dt><dd>Privately held</dd></div>
+      <div><dt>Headquarters</dt><dd>Charlotte, NC</dd></div>
+    </dl>
   </section>
 
-  <figure class="band-photo"><img src="/img/architecture-edge.jpg" width="2000" height="1333" alt="The sharp edge of a modern building against a slate sky" loading="lazy"><figcaption><span>Built, operated and held under one entity.</span></figcaption></figure>
+  <section class="about" id="company">
+    <div class="about-label draw">${rule(22, GOLD, 170)}<h2 class="label">The company</h2></div>
+    <p class="statement reveal">Spain Group Holdings, LLC serves as the central parent entity managing proprietary software IP, venture holdings, and automated technology deployments. We incubate internal platforms and provide strategic technical direction across our portfolio of digital brands.</p>
+    <p class="motto draw"><span>Built, operated and held under one entity.</span>${underline(24, GOLD)}</p>
+  </section>
 
-  <section class="rail portfolio" id="portfolio">
-    <h2 class="reveal">Portfolio and focus areas</h2>
-    <div class="org">
-      <div class="parent reveal"><span class="seal">${sealWhite}</span><span><strong>Spain Group Holdings, LLC</strong><em>Parent entity</em></span></div>
-      <ul class="branches">
-        ${holding('Software and AI systems', 'Proprietary SaaS development, automated voice workflows, and API infrastructure.')}
-        ${holding('Digital infrastructure', 'Web platform operations, custom CRM builds, and database architecture.')}
-        ${holding('Strategic holdings', 'Long-term founder equity, venture incubation, and specialized contracting.')}
+  <section class="portfolio" id="portfolio">
+    <header class="sec-head reveal"><p class="hand">Fig. 1, how the company is put together</p><h2>Portfolio and focus areas</h2></header>
+    <div class="tree draw">
+      <div class="parent">${frame(25, { fill: '#0B1F3F', solid: true, w: 420, h: 96 })}<span class="seal">${sealWhite}</span><span><strong>Spain Group Holdings, LLC</strong><em>Parent entity</em></span></div>
+      ${wires(23)}
+      <ul class="holdings">
+        ${holding(31, icons.ai(), 'Software and AI systems', 'Proprietary SaaS development, automated voice workflows, and API infrastructure.')}
+        ${holding(32, icons.infra(), 'Digital infrastructure', 'Web platform operations, custom CRM builds, and database architecture.')}
+        ${holding(33, icons.hold(), 'Strategic holdings', 'Long-term founder equity, venture incubation, and specialized contracting.')}
       </ul>
     </div>
   </section>
 
   <section class="model" id="model">
-    <div class="rail">
-      <h2 class="reveal">How the company operates</h2>
-      <ol class="steps reveal">
-        <li><span class="num">01</span><h3>Build</h3><p>New products are designed, engineered, and launched in-house.</p></li>
-        <li><span class="num">02</span><h3>Operate</h3><p>Each brand runs on shared infrastructure and standards under one parent.</p></li>
-        <li><span class="num">03</span><h3>Hold</h3><p>The parent retains the intellectual property and equity for the long term.</p></li>
-      </ol>
-    </div>
+    <header class="sec-head reveal"><p class="hand">Fig. 2, the operating model</p><h2>How the company operates</h2></header>
+    <ol class="steps draw">
+      ${step(41, 'I', 'Build', 'New products are designed, engineered, and launched in-house.')}
+      <li class="between" aria-hidden="true">${arrow(51)}</li>
+      ${step(42, 'II', 'Operate', 'Each brand runs on shared infrastructure and standards under one parent.')}
+      <li class="between" aria-hidden="true">${arrow(52)}</li>
+      ${step(43, 'III', 'Hold', 'The parent retains the intellectual property and equity for the long term.')}
+    </ol>
   </section>
 
   <section class="contact" id="contact">
-    <div class="rail">
-      <h2>Contact and inquiries</h2>
-      <div><p>For corporate inquiries, venture partnerships, or administrative matters, please reach out via email.</p>
-      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-      <p class="alt">Managing member: <a href="mailto:${EMAIL_ALT}">${EMAIL_ALT}</a></p>
-      <a class="cta" href="mailto:${EMAIL}">Email the company</a></div>
+    <div class="contact-in">
+      <div class="contact-copy">
+        <h2>Contact and inquiries</h2>
+        <p>For corporate inquiries, venture partnerships, or administrative matters, please reach out via email.</p>
+        <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
+        <p class="alt">Managing member: <a href="mailto:${EMAIL_ALT}">${EMAIL_ALT}</a></p>
+        <a class="cta" href="mailto:${EMAIL}">Email the company</a>
+      </div>
+      <div class="title-block draw" aria-hidden="true">${titleBlock(61)}
+        <div class="tb-row tb-name">Spain Group Holdings, LLC</div>
+        <div class="tb-row hand">Corporate inquiries</div>
+        <div class="tb-split"><span class="hand">Charlotte, North Carolina</span><span class="hand">Sheet 01</span></div>
+      </div>
     </div>
   </section>
 </main>

@@ -13,16 +13,22 @@ const paths = (g, drawable, cls = '') => g.toPaths(drawable).map((p) => {
 const svg = (w, h, inner, attrs = '') => `<svg viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true" ${attrs}>${inner}</svg>`;
 
 // A long pencil rule, drawn twice the way a ruler line gets gone over.
+// A loose underline for a single line of type.
+export function underline(seed = 7, color = INK, w = 600) {
+  const g = gen(seed);
+  return svg(w, 16, paths(g, g.curve([[4, 9], [w * 0.3, 5], [w * 0.62, 11], [w - 4, 6]], { stroke: color, roughness: 1.4, strokeWidth: 1.6 })), 'class="underline" preserveAspectRatio="none"');
+}
+
 export function rule(seed = 1, color = INK, w = 1240) {
   const g = gen(seed);
   return svg(w, 10, paths(g, g.line(2, 5, w - 2, 5.5, { stroke: color, roughness: 0.9, bowing: 0.5, strokeWidth: 1.3 })), 'class="rule" preserveAspectRatio="none"');
 }
 
 // A frame that stretches to whatever box it sits in.
-export function frame(seed = 2, { color = INK, fill = null, w = 400, h = 240 } = {}) {
+export function frame(seed = 2, { color = INK, fill = null, solid = false, w = 400, h = 240 } = {}) {
   const g = gen(seed);
   const o = { stroke: color, roughness: 1.5, strokeWidth: 1.5 };
-  if (fill) Object.assign(o, { fill, fillStyle: 'hachure', hachureGap: 7, hachureAngle: -41, fillWeight: 0.7 });
+  if (fill) Object.assign(o, solid ? { fill, fillStyle: 'solid' } : { fill, fillStyle: 'hachure', hachureGap: 7, hachureAngle: -41, fillWeight: 0.7 });
   return svg(w, h, paths(g, g.rectangle(4, 4, w - 8, h - 8, o)), 'class="frame" preserveAspectRatio="none"');
 }
 
