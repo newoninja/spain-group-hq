@@ -55,6 +55,7 @@ const footer = `<footer class="foot">
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization',
   name: 'Spain Group Holdings, LLC', legalName: 'Spain Group Holdings, LLC', url: SITE,
+  description: 'Private holding and operating company: software and AI systems, digital platforms, industrial equipment sales, and long-term holdings.',
   logo: `${SITE}/apple-touch-icon.png`, email: EMAIL, founder: { '@type': 'Person', name: 'Owen Spain' },
   address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' },
 });
@@ -65,7 +66,7 @@ const step = (seed, n, title, text) => `<li><span class="ring-wrap">${circled(se
 
 const home = `${head({
   title: 'Spain Group Holdings, LLC',
-  description: 'Spain Group Holdings, LLC is a private holding and operating company for software systems, AI infrastructure, and digital platforms. Headquartered in Charlotte, North Carolina.',
+  description: 'Spain Group Holdings, LLC is a private holding and operating company with interests in software and AI systems, digital platforms, and industrial equipment sales. Headquartered in Charlotte, North Carolina.',
   pathName: '/',
 })}
 <body>
@@ -82,7 +83,7 @@ ${nav(true)}
       <div class="hero-copy">
         <p class="place hand">Private holding company</p>
         <h1>Spain Group <span class="nowrap">Holdings, LLC</span></h1>
-        <p class="lede">Private holding and operating company focused on scalable software systems, AI infrastructure, and digital platforms.</p>
+        <p class="lede">Private holding and operating company with interests in software and AI systems, digital platforms, and industrial equipment.</p>
         <div class="hero-actions"><a class="cta" href="mailto:${EMAIL}">Email the company</a><a class="text-link" href="#portfolio">What the company holds</a></div>
       </div>
     </div>
@@ -100,7 +101,7 @@ ${nav(true)}
 
   <section class="about" id="company">
     <div class="about-label draw">${rule(22, GOLD, 170)}<h2 class="label">The company</h2></div>
-    <p class="statement reveal">Spain Group Holdings, LLC serves as the central parent entity managing proprietary software IP, venture holdings, and automated technology deployments. We incubate internal platforms and provide strategic technical direction across our portfolio of digital brands.</p>
+    <p class="statement reveal">Spain Group Holdings, LLC is the central parent entity for a group of operating businesses. It manages proprietary software IP and automated technology deployments, sells welding and industrial equipment, and holds long-term venture interests, with shared direction across every brand in the portfolio.</p>
     <p class="motto draw"><span>Built, operated and held under one entity.</span>${underline(24, GOLD)}</p>
   </section>
 
@@ -108,10 +109,11 @@ ${nav(true)}
     <header class="sec-head reveal"><p class="hand">Fig. 1, how the company is put together</p><h2>Portfolio and focus areas</h2></header>
     <div class="tree draw">
       <div class="parent">${frame(25, { fill: '#0B1F3F', solid: true, w: 420, h: 96 })}<span class="seal">${sealWhite}</span><span><strong>Spain Group Holdings, LLC</strong><em>Parent entity</em></span></div>
-      ${wires(23)}
+      ${wires(23, 4)}
       <ul class="holdings">
         ${holding(31, icons.ai(), 'Software and AI systems', 'Proprietary SaaS development, automated voice workflows, and API infrastructure.')}
         ${holding(32, icons.infra(), 'Digital infrastructure', 'Web platform operations, custom CRM builds, and database architecture.')}
+        ${holding(34, icons.trade(), 'Equipment and trade', 'Sales of welding machines, tools, and industrial equipment to trades and fabricators.')}
         ${holding(33, icons.hold(), 'Strategic holdings', 'Long-term founder equity, venture incubation, and specialized contracting.')}
       </ul>
     </div>
@@ -120,7 +122,7 @@ ${nav(true)}
   <section class="model" id="model">
     <header class="sec-head reveal"><p class="hand">Fig. 2, the operating model</p><h2>How the company operates</h2></header>
     <ol class="steps draw">
-      ${step(41, 'I', 'Build', 'New products are designed, engineered, and launched in-house.')}
+      ${step(41, 'I', 'Build', 'New products and lines of business are developed and launched in-house.')}
       <li class="between" aria-hidden="true">${arrow(51)}</li>
       ${step(42, 'II', 'Operate', 'Each brand runs on shared infrastructure and standards under one parent.')}
       <li class="between" aria-hidden="true">${arrow(52)}</li>

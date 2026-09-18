@@ -32,13 +32,13 @@ export function frame(seed = 2, { color = INK, fill = null, solid = false, w = 4
   return svg(w, h, paths(g, g.rectangle(4, 4, w - 8, h - 8, o)), 'class="frame" preserveAspectRatio="none"');
 }
 
-// Parent -> three holdings. Drawn at 1000 wide, stretched across the row.
-export function wires(seed = 3) {
+// Parent -> its holdings. Drawn at 1000 wide, stretched across the row; one drop per column.
+export function wires(seed = 3, n = 4) {
   const g = gen(seed);
   const o = { roughness: 1.1, strokeWidth: 1.4 };
   const seg = (x1, y1, x2, y2) => paths(g, g.line(x1, y1, x2, y2, o));
-  const xs = [166.5, 500, 833.5];
-  return svg(1000, 84, seg(500, 0, 500, 40) + seg(xs[0] - 6, 40, xs[2] + 6, 41) + xs.map((x) => seg(x, 38, x, 82) + paths(g, g.linearPath([[x - 6, 72], [x, 82], [x + 6, 72]], o))).join(''), 'class="wires" preserveAspectRatio="none"');
+  const xs = Array.from({ length: n }, (_, i) => (1000 / n) * (i + 0.5));
+  return svg(1000, 84, seg(500, 0, 500, 40) + seg(xs[0] - 6, 40, xs[n - 1] + 6, 41) + xs.map((x) => seg(x, 38, x, 82) + paths(g, g.linearPath([[x - 6, 72], [x, 82], [x + 6, 72]], o))).join(''), 'class="wires" preserveAspectRatio="none"');
 }
 
 export function circled(seed = 4) {
@@ -75,6 +75,16 @@ export const icons = {
     const g = gen(seed);
     const unit = (y, filled) => paths(g, g.rectangle(16, y, 98, 24, { roughness: 1.3, ...(filled ? hatch : {}) })) + paths(g, g.circle(30, y + 12, 6, { roughness: 0.9 })) + paths(g, g.circle(44, y + 12, 6, { roughness: 0.9 })) + paths(g, g.line(62, y + 12, 102, y + 12, { roughness: 0.8, strokeWidth: 1.2 }));
     return svg(130, 110, unit(10, false) + unit(42, true) + unit(74, false), 'class="icon"');
+  },
+  // a welding helmet, visor down, throwing sparks
+  trade(seed = 14) {
+    const g = gen(seed);
+    const o = { roughness: 1.3 };
+    const shell = paths(g, g.path('M28 44 Q28 10 62 10 Q96 10 96 44 V70 L82 100 H42 L28 70 Z', o));
+    const visor = paths(g, g.rectangle(40, 42, 44, 20, { ...o, ...hatch }));
+    const band = paths(g, g.line(30, 34, 94, 34, { roughness: 0.9, strokeWidth: 1.2 }));
+    const sparks = [[104, 84, 122, 76], [106, 92, 126, 94], [102, 100, 116, 108], [110, 70, 118, 58]].map(([x1, y1, x2, y2]) => paths(g, g.line(x1, y1, x2, y2, { roughness: 0.8, strokeWidth: 1.6, stroke: '#6E1A2D' }))).join('');
+    return svg(130, 110, shell + band + visor + sparks, 'class="icon"');
   },
   // a small institution: pediment, columns, steps
   hold(seed = 13) {
