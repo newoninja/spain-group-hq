@@ -44,7 +44,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); line-height: 1.1; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .055; mix-blend-mode: multiply; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* ---------- Nav ---------- */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: 45; background: var(--white); border-bottom: 1px solid var(--line); }
 .nav-in { max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 .brand { display: inline-flex; }
 .logo { height: 44px; width: auto; }
@@ -141,7 +141,7 @@ h1 { font-size: clamp(38px, 5.7cqw, 72px); line-height: 1.04; letter-spacing: -0
 .mail { display: inline-block; font-family: var(--serif); font-size: clamp(22px, 3.2vw, 42px); line-height: 1.2; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 6px; overflow-wrap: break-word; max-width: 100%; transition: color .2s; }
 .mail:hover { color: #E3C48E; }
 .contact .alt { margin: 18px 0 32px; font-size: 15px; }
-.contact .alt a { color: var(--white); }
+.contact .alt a { color: var(--white); text-underline-offset: 3px; }
 .contact .cta { background: var(--white); color: var(--navy); box-shadow: none; }
 .contact .cta:hover { background: #E6ECF5; }
 .title-block { position: relative; display: grid; grid-template-rows: 41.3% 29.3% 29.4%; aspect-ratio: 360 / 150; color: var(--white); }
@@ -155,6 +155,8 @@ h1 { font-size: clamp(38px, 5.7cqw, 72px); line-height: 1.04; letter-spacing: -0
 .foot-grid { max-width: var(--max); margin: 0 auto; padding: 44px var(--gutter) 36px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
 .foot-name { font-family: var(--serif); font-size: 20px; color: var(--white); margin-bottom: 4px; }
 .foot-label { color: var(--white); font-weight: 600; margin-bottom: 4px; }
+.foot-founder { margin-top: 6px; }
+.foot-founder a { border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
 .foot-base { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 40px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; font-size: 13px; }
 .foot-links { display: flex; gap: 24px; }
 .foot a { color: var(--white); text-decoration: none; border-bottom: 1px solid transparent; }

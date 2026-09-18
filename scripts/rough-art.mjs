@@ -76,15 +76,16 @@ export const icons = {
     const unit = (y, filled) => paths(g, g.rectangle(16, y, 98, 24, { roughness: 1.3, ...(filled ? hatch : {}) })) + paths(g, g.circle(30, y + 12, 6, { roughness: 0.9 })) + paths(g, g.circle(44, y + 12, 6, { roughness: 0.9 })) + paths(g, g.line(62, y + 12, 102, y + 12, { roughness: 0.8, strokeWidth: 1.2 }));
     return svg(130, 110, unit(10, false) + unit(42, true) + unit(74, false), 'class="icon"');
   },
-  // a welding helmet, visor down, throwing sparks
+  // a shipping crate: goods moving through the company's brands
   trade(seed = 14) {
     const g = gen(seed);
     const o = { roughness: 1.3 };
-    const shell = paths(g, g.path('M28 44 Q28 10 62 10 Q96 10 96 44 V70 L82 100 H42 L28 70 Z', o));
-    const visor = paths(g, g.rectangle(40, 42, 44, 20, { ...o, ...hatch }));
-    const band = paths(g, g.line(30, 34, 94, 34, { roughness: 0.9, strokeWidth: 1.2 }));
-    const sparks = [[104, 84, 122, 76], [106, 92, 126, 94], [102, 100, 116, 108], [110, 70, 118, 58]].map(([x1, y1, x2, y2]) => paths(g, g.line(x1, y1, x2, y2, { roughness: 0.8, strokeWidth: 1.6, stroke: '#6E1A2D' }))).join('');
-    return svg(130, 110, shell + band + visor + sparks, 'class="icon"');
+    const front = paths(g, g.rectangle(16, 42, 80, 56, o));
+    const top = paths(g, g.polygon([[16, 42], [36, 20], [116, 20], [96, 42]], o));
+    const side = paths(g, g.polygon([[96, 42], [116, 20], [116, 76], [96, 98]], { ...o, ...hatch }));
+    const tape = paths(g, g.line(56, 42, 56, 98, { roughness: 0.9, strokeWidth: 1.2 })) + paths(g, g.line(66, 20, 46, 42, { roughness: 0.9, strokeWidth: 1.2 }));
+    const label = paths(g, g.rectangle(24, 74, 22, 14, { roughness: 1 }));
+    return svg(130, 110, front + top + side + tape + label, 'class="icon"');
   },
   // a small institution: pediment, columns, steps
   hold(seed = 13) {

@@ -45,7 +45,7 @@ const footer = `<footer class="foot">
   <div class="foot-grid">
     <div><div class="foot-name">Spain Group Holdings, LLC</div><div>A North Carolina limited liability company</div></div>
     <div><div class="foot-label">Headquarters</div><div>Charlotte, North Carolina</div></div>
-    <div><div class="foot-label">Contact</div><div><a href="mailto:${EMAIL}">${EMAIL}</a></div></div>
+    <div><div class="foot-label">Contact</div><div><a href="mailto:${EMAIL}">${EMAIL}</a></div><div class="foot-founder">Founded by <a href="https://owenspain.com" rel="me noopener">Owen Spain</a></div></div>
   </div>
   <div class="foot-base"><div>&copy; 2026 Spain Group Holdings, LLC. All rights reserved.</div>
   <div class="foot-links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div></div>
@@ -55,8 +55,8 @@ const footer = `<footer class="foot">
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization',
   name: 'Spain Group Holdings, LLC', legalName: 'Spain Group Holdings, LLC', url: SITE,
-  description: 'Private holding and operating company: software and AI systems, digital platforms, industrial equipment sales, and long-term holdings.',
-  logo: `${SITE}/apple-touch-icon.png`, email: EMAIL, founder: { '@type': 'Person', name: 'Owen Spain' },
+  description: 'Private holding and operating company with interests across technology, digital platforms, commerce, and long-term ventures.',
+  logo: `${SITE}/apple-touch-icon.png`, email: EMAIL, founder: { '@type': 'Person', name: 'Owen Spain', url: 'https://owenspain.com' },
   address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' },
 });
 
@@ -66,7 +66,7 @@ const step = (seed, n, title, text) => `<li><span class="ring-wrap">${circled(se
 
 const home = `${head({
   title: 'Spain Group Holdings, LLC',
-  description: 'Spain Group Holdings, LLC is a private holding and operating company with interests in software and AI systems, digital platforms, and industrial equipment sales. Headquartered in Charlotte, North Carolina.',
+  description: 'Spain Group Holdings, LLC is a private holding and operating company with interests across technology, digital platforms, commerce, and long-term ventures. Headquartered in Charlotte, North Carolina.',
   pathName: '/',
 })}
 <body>
@@ -83,7 +83,7 @@ ${nav(true)}
       <div class="hero-copy">
         <p class="place hand">Private holding company</p>
         <h1>Spain Group <span class="nowrap">Holdings, LLC</span></h1>
-        <p class="lede">Private holding and operating company with interests in software and AI systems, digital platforms, and industrial equipment.</p>
+        <p class="lede">Private holding and operating company with interests across technology, digital platforms, commerce, and long-term ventures.</p>
         <div class="hero-actions"><a class="cta" href="mailto:${EMAIL}">Email the company</a><a class="text-link" href="#portfolio">What the company holds</a></div>
       </div>
     </div>
@@ -101,7 +101,7 @@ ${nav(true)}
 
   <section class="about" id="company">
     <div class="about-label draw">${rule(22, GOLD, 170)}<h2 class="label">The company</h2></div>
-    <p class="statement reveal">Spain Group Holdings, LLC is the central parent entity for a group of operating businesses. It manages proprietary software IP and automated technology deployments, sells welding and industrial equipment, and holds long-term venture interests, with shared direction across every brand in the portfolio.</p>
+    <p class="statement reveal">Spain Group Holdings, LLC is the central parent entity for a group of operating businesses. It owns the intellectual property, runs the brands, and holds long-term interests across technology, commerce, and services, with shared direction across the whole portfolio.</p>
     <p class="motto draw"><span>Built, operated and held under one entity.</span>${underline(24, GOLD)}</p>
   </section>
 
@@ -113,7 +113,7 @@ ${nav(true)}
       <ul class="holdings">
         ${holding(31, icons.ai(), 'Software and AI systems', 'Proprietary SaaS development, automated voice workflows, and API infrastructure.')}
         ${holding(32, icons.infra(), 'Digital infrastructure', 'Web platform operations, custom CRM builds, and database architecture.')}
-        ${holding(34, icons.trade(), 'Equipment and trade', 'Sales of welding machines, tools, and industrial equipment to trades and fabricators.')}
+        ${holding(34, icons.trade(), 'Commerce and trade', 'Sales of goods and equipment through the company’s operating brands.')}
         ${holding(33, icons.hold(), 'Strategic holdings', 'Long-term founder equity, venture incubation, and specialized contracting.')}
       </ul>
     </div>
@@ -136,7 +136,7 @@ ${nav(true)}
         <h2>Contact and inquiries</h2>
         <p>For corporate inquiries, venture partnerships, or administrative matters, please reach out via email.</p>
         <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-        <p class="alt">Managing member: <a href="mailto:${EMAIL_ALT}">${EMAIL_ALT}</a></p>
+        <p class="alt">Founder and managing member: <a href="https://owenspain.com" rel="me noopener">Owen Spain, owenspain.com</a></p>
         <a class="cta" href="mailto:${EMAIL}">Email the company</a>
       </div>
       <div class="title-block draw" aria-hidden="true">${titleBlock(61)}
