@@ -59,7 +59,7 @@ export function titleBlock(seed = 6, color = '#FFFFFF') {
   return svg(360, 150, paths(g, g.rectangle(3, 3, 354, 144, o)) + paths(g, g.line(3, 62, 357, 62, o)) + paths(g, g.line(3, 106, 357, 106, o)) + paths(g, g.line(210, 106, 210, 147, o)), 'class="frame" preserveAspectRatio="none"');
 }
 
-// ---------- the three holdings, as small drawings ----------
+// ---------- the holdings, as small drawings ----------
 const hatch = { fill: 'rgba(24,36,60,0.55)', fillStyle: 'hachure', hachureGap: 5.5, hachureAngle: -41, fillWeight: 0.7 };
 export const icons = {
   // a speech bubble carrying a voice waveform
@@ -86,6 +86,19 @@ export const icons = {
     const tape = paths(g, g.line(56, 42, 56, 98, { roughness: 0.9, strokeWidth: 1.2 })) + paths(g, g.line(66, 20, 46, 42, { roughness: 0.9, strokeWidth: 1.2 }));
     const label = paths(g, g.rectangle(24, 74, 22, 14, { roughness: 1 }));
     return svg(130, 110, front + top + side + tape + label, 'class="icon"');
+  },
+  // a house on its lot: gable roof, chimney, door, one window
+  estate(seed = 15) {
+    const g = gen(seed);
+    const o = { roughness: 1.3 };
+    const chimney = paths(g, g.rectangle(84, 16, 12, 24, o));
+    const roof = paths(g, g.polygon([[65, 10], [120, 46], [10, 46]], { ...o, ...hatch }));
+    const body = paths(g, g.rectangle(22, 46, 86, 50, o));
+    const door = paths(g, g.rectangle(56, 64, 18, 32, { roughness: 1 })) + paths(g, g.circle(70, 81, 3, { roughness: 0.8 }));
+    const win = paths(g, g.rectangle(82, 58, 18, 16, { roughness: 1 })) + paths(g, g.line(91, 58, 91, 74, { roughness: 0.8, strokeWidth: 1.1 })) + paths(g, g.line(82, 66, 100, 66, { roughness: 0.8, strokeWidth: 1.1 }));
+    const win2 = paths(g, g.rectangle(30, 58, 18, 16, { roughness: 1 })) + paths(g, g.line(39, 58, 39, 74, { roughness: 0.8, strokeWidth: 1.1 })) + paths(g, g.line(30, 66, 48, 66, { roughness: 0.8, strokeWidth: 1.1 }));
+    const ground = paths(g, g.line(4, 100, 126, 100, o));
+    return svg(130, 110, chimney + roof + body + door + win + win2 + ground, 'class="icon"');
   },
   // a small institution: pediment, columns, steps
   hold(seed = 13) {
